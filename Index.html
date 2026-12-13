@@ -1,0 +1,1258 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For My Dearest Khushi (Byauli) ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Romantic Google Fonts: Great Vibes, Playfair Display, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --midnight-deep: #14050c;
+      --velvet-burgundy: #2d0919;
+      --rose-crimson: #9f1239;
+      --blush-glow: #fbcfe8;
+      --champagne-gold: #f6d38b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 0%, #3b0d22 0%, #1d0611 45%, #12040a 100%);
+      color: #fff1f5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-poetic {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Fullscreen Interactive Canvas (Stars, Fireflies, Rose Petals, Tap Bursts, Fireworks) */
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Subtle Ambient Glow Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ================= FLOATING MUSIC TOGGLE ================= */
+    #music-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      background: rgba(45, 9, 25, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 211, 139, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #music-toggle:active {
+      transform: scale(0.92);
+    }
+
+    /* ================= 1. WAX-SEALED ENVELOPE INTRO ================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 35%, #3d0d23 0%, #1d0611 60%, #100309 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 1s ease, visibility 1s ease, transform 1s ease;
+    }
+
+    #envelope-screen.hidden-screen {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 295px;
+      height: 198px;
+      perspective: 1100px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-stage:active {
+      transform: scale(0.97);
+    }
+
+    .envelope-glow {
+      position: absolute;
+      inset: -18px;
+      background: radial-gradient(circle, rgba(246, 211, 139, 0.28), rgba(225, 29, 72, 0.22), transparent 70%);
+      filter: blur(18px);
+      border-radius: 24px;
+      pointer-events: none;
+      animation: softGlowPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes softGlowPulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #4c1028 0%, #2d0818 100%);
+      border-radius: 14px;
+      border: 1.5px solid rgba(246, 211, 139, 0.55);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(246, 211, 139, 0.12);
+      overflow: hidden;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 162px;
+      background: linear-gradient(180deg, #fff9f5 0%, #ffeef2 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(246, 211, 139, 0.7);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-stage.open .envelope-letter {
+      transform: translateY(-96px);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #5c1330 0%, #3b0a1f 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 14px 14px;
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(246, 211, 139, 0.16) 0%, rgba(76, 16, 40, 0.88) 100%);
+      clip-path: polygon(0 0, 50% 52%, 0 100%, 100% 100%, 50% 52%, 100% 0);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, #6e163a 0%, #440c24 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-stage.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Gold & Crimson Wax Heart Seal */
+    .wax-seal {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #f43f5e 0%, #9f1239 65%, #6b0924 100%);
+      border: 2px solid #f6d38b;
+      box-shadow: 0 0 22px rgba(246, 211, 139, 0.55), 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      animation: sealBeat 2.1s infinite ease-in-out;
+    }
+
+    .envelope-stage.open .wax-seal {
+      transform: translate(-50%, -50%) scale(1.4);
+      opacity: 0;
+    }
+
+    @keyframes sealBeat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 18px rgba(246, 211, 139, 0.45); }
+      50% { transform: translate(-50%, -50%) scale(1.09); box-shadow: 0 0 30px rgba(246, 211, 139, 0.85); }
+    }
+
+    /* ================= HERO & TEXT GLOWS ================= */
+    .text-gold {
+      color: #f6d38b;
+    }
+
+    .glow-title {
+      text-shadow: 0 0 24px rgba(244, 114, 182, 0.45), 0 0 42px rgba(246, 211, 139, 0.25);
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.13); }
+      60% { transform: scale(1); }
+    }
+
+    .animate-heartbeat {
+      animation: heartbeat 2.1s infinite ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 2.5s infinite ease-in-out;
+    }
+
+    /* Typewriter cursor */
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: #f6d38b;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* ================= GLASSMORPHIC CARDS ================= */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(64, 15, 36, 0.62) 0%, rgba(30, 7, 18, 0.78) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(246, 211, 139, 0.32);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= 3D FLIP CARDS ================= */
+    .flip-card {
+      perspective: 1000px;
+      height: 192px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .flip-card-front {
+      background: linear-gradient(150deg, rgba(72, 16, 40, 0.72), rgba(34, 8, 20, 0.85));
+      border: 1px solid rgba(246, 211, 139, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .flip-card-back {
+      background: linear-gradient(135deg, #9f1239 0%, #6b0f2b 100%);
+      border: 1px solid rgba(246, 211, 139, 0.65);
+      transform: rotateY(180deg);
+      box-shadow: 0 12px 30px rgba(159, 18, 57, 0.45);
+    }
+
+    /* ================= SCREEN-WIDE HUG RIPPLE ================= */
+    .hug-ripple {
+      position: fixed;
+      border-radius: 9999px;
+      border: 2px solid rgba(246, 211, 139, 0.75);
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.22) 0%, rgba(246, 211, 139, 0.08) 55%, transparent 75%);
+      pointer-events: none;
+      z-index: 35;
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleExpand 1.1s ease-out forwards;
+    }
+
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+
+    /* ================= SCROLL REVEAL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Note pop animation */
+    @keyframes noteFadePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .note-pop {
+      animation: noteFadePop 0.45s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-500/40 selection:text-white">
+
+  <!-- Soft Ambient Background Glow Orbs -->
+  <div class="ambient-orb w-72 h-72 bg-rose-600 -top-16 -left-16"></div>
+  <div class="ambient-orb w-80 h-80 bg-amber-400/70 top-1/2 -right-24"></div>
+  <div class="ambient-orb w-72 h-72 bg-pink-600 bottom-0 left-1/4"></div>
+
+  <!-- Full-Screen 60fps Canvas: Stars, Fireflies, Rose Petals, Tap Bursts, Fireworks -->
+  <canvas id="magic-canvas"></canvas>
+
+  <!-- Floating Music-Box Melody Toggle -->
+  <button id="music-toggle" class="px-3.5 py-2 rounded-full text-xs font-medium text-amber-200 flex items-center gap-2" aria-label="Toggle romantic music box">
+    <span id="music-icon" class="text-sm">🔇</span>
+    <span id="music-label">Music Off</span>
+  </button>
+
+  <!-- ================= 1. MAGICAL WAX-SEALED ENVELOPE INTRO ================= -->
+  <section id="envelope-screen" aria-label="Wax-Sealed Love Letter">
+    <p class="text-[11px] uppercase tracking-[0.32em] text-amber-200/85 font-medium mb-2">
+      A Secret From Shivam
+    </p>
+    <h1 class="font-script text-5xl sm:text-6xl text-rose-100 glow-title text-center mb-1">
+      My Dearest Khushi
+    </h1>
+    <p class="font-serif-poetic italic text-base text-amber-200/90 mb-9">
+      For My Byauli ❤️
+    </p>
+
+    <div id="envelope-trigger" class="envelope-stage" role="button" tabindex="0" aria-label="Tap to open envelope">
+      <div class="envelope-glow"></div>
+      <div class="envelope-body">
+        <div class="envelope-letter">
+          <span class="text-rose-600 text-2xl mb-1">❤️</span>
+          <p class="font-script text-3xl text-rose-900">I Love You</p>
+          <p class="font-serif-poetic italic text-xs text-rose-800/80 mt-1">My sweet Byauli...</p>
+        </div>
+        <div class="envelope-pocket"></div>
+      </div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">
+        <svg class="w-7 h-7 text-amber-100 fill-current drop-shadow" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+    </div>
+
+    <button id="open-btn" class="mt-10 px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-700 via-pink-600 to-rose-700 border border-amber-200/50 text-white font-medium text-sm tracking-wide shadow-lg shadow-rose-950/70 active:scale-95 transition-all">
+      Tap to Open, Byauli 💌
+    </button>
+    <p class="text-[11px] text-rose-200/60 mt-3">Turn your sound on for a gentle melody ✨</p>
+  </section>
+
+  <!-- ================= MAIN ROMANTIC EXPERIENCE ================= -->
+  <main id="main-content" class="relative z-10 max-w-xl mx-auto px-5 pb-20 pt-14 opacity-0 transition-opacity duration-1000">
+
+    <!-- ================= 2. ROMANTIC ANIMATED HERO ================= -->
+    <header class="min-h-[82vh] flex flex-col items-center justify-center text-center reveal">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-rose-900/50 border border-amber-200/45 shadow-lg shadow-rose-950/60 mb-6 animate-heartbeat">
+        <svg class="w-10 h-10 text-rose-400 fill-current drop-shadow-[0_0_12px_rgba(251,113,133,0.8)]" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.28em] text-amber-200/85 font-medium mb-3">
+        Every Beat of My Heart Is Yours
+      </p>
+
+      <h1 class="font-script text-6xl sm:text-7xl text-rose-50 glow-title leading-tight">
+        I Love You, Khushi
+      </h1>
+
+      <!-- Typewriter Romantic Lines -->
+      <div class="mt-5 min-h-[34px] flex items-center justify-center">
+        <p class="font-serif-poetic italic text-lg sm:text-xl text-amber-200">
+          <span id="typewriter-text"></span><span class="type-cursor"></span>
+        </p>
+      </div>
+
+      <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-200/70 to-transparent my-8"></div>
+
+      <p class="text-xs text-rose-200/70 max-w-xs leading-relaxed">
+        Tip: Tap anywhere on the screen to leave little hearts &amp; stardust ✨
+      </p>
+
+      <!-- Floating Scroll Indicator -->
+      <a href="#love-letter" class="mt-12 inline-flex flex-col items-center text-amber-200/85 hover:text-amber-100 animate-float-slow">
+        <span class="text-xs tracking-[0.2em] uppercase font-medium">Scroll Down, Byauli</span>
+        <span class="text-lg mt-1">↓</span>
+      </a>
+    </header>
+
+    <!-- ================= 3. HEART-TOUCHING LOVE LETTER ================= -->
+    <section id="love-letter" class="mb-20 pt-4 reveal" aria-label="Love Letter from Shivam">
+      <div class="glass-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+        <!-- Subtle top gold shimmer line -->
+        <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
+
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-script text-3xl sm:text-4xl text-amber-200">
+            My Dearest Khushi <span class="text-2xl text-rose-200">(My Byauli),</span>
+          </h2>
+          <span class="text-2xl" aria-hidden="true">🌹</span>
+        </div>
+
+        <div id="love-letter-body" class="space-y-4 text-[15px] sm:text-base leading-relaxed text-rose-50/90 font-light">
+          <!-- Populated from CUSTOMIZE object -->
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-amber-200/20 flex items-end justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-amber-200/75 font-medium">
+              Always &amp; Forever Yours,
+            </p>
+            <p class="font-script text-4xl text-rose-100 glow-title mt-1">
+              Shivam ❤️
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-full bg-rose-900/60 border border-amber-200/40 flex items-center justify-center animate-heartbeat">
+            <span class="text-lg">✨</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. 3D FLIP CARDS: REASONS MY HEART CHOOSES YOU ================= -->
+    <section class="mb-20 reveal" aria-label="Reasons My Heart Chooses You">
+      <div class="text-center mb-7">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-amber-200/80 font-medium mb-1">
+          Tap Each Card, Byauli
+        </p>
+        <h2 class="font-serif-poetic text-2xl sm:text-3xl text-rose-50 font-semibold">
+          Reasons My Heart Chooses You
+        </h2>
+        <p class="text-xs sm:text-sm text-rose-200/75 mt-1.5">
+          Just six of the endless reasons I fall for you every day
+        </p>
+      </div>
+
+      <div id="reasons-grid" class="grid grid-cols-2 gap-3.5 sm:gap-4">
+        <!-- Populated from CUSTOMIZE object -->
+      </div>
+    </section>
+
+    <!-- ================= 5. MY PROMISES TO YOU, BYAULI ================= -->
+    <section class="mb-20 reveal" aria-label="My Promises to You">
+      <div class="text-center mb-7">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-amber-200/80 font-medium mb-1">
+          From Shivam's Heart
+        </p>
+        <h2 class="font-serif-poetic text-2xl sm:text-3xl text-rose-50 font-semibold">
+          My Promises to You, Byauli
+        </h2>
+      </div>
+
+      <div id="promises-list" class="space-y-4">
+        <!-- Populated from CUSTOMIZE object -->
+      </div>
+    </section>
+
+    <!-- ================= 6. TAP WHEN YOU MISS ME & VIRTUAL HUG ================= -->
+    <section class="mb-20 reveal" aria-label="Tap When You Miss Me">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <span class="inline-block px-4 py-1 rounded-full bg-rose-900/70 border border-amber-200/40 text-amber-200 text-[11px] uppercase tracking-widest font-medium mb-3">
+          Whenever You Miss Me
+        </span>
+
+        <h2 class="font-serif-poetic text-2xl sm:text-3xl text-rose-50 font-semibold mb-2">
+          Need a Warm Hug, Byauli?
+        </h2>
+        <p class="text-xs sm:text-sm text-rose-200/80 mb-6">
+          Tap the heart below whenever you want to feel Shivam right next to you.
+        </p>
+
+        <!-- Dynamic Love Note Display -->
+        <div class="min-h-[96px] flex items-center justify-center rounded-2xl bg-black/25 border border-amber-200/25 px-4 py-4 mb-7">
+          <p id="love-note-text" class="font-serif-poetic italic text-base sm:text-lg text-rose-100 leading-relaxed">
+            Tap the heart below for a sweet little note from Shivam ❤️
+          </p>
+        </div>
+
+        <!-- Glowing Beating 3D Heart Button -->
+        <button id="hug-btn" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-rose-600 border border-amber-200/60 text-white font-semibold text-base shadow-[0_0_28px_rgba(225,29,72,0.55)] active:scale-95 transition-all flex items-center justify-center gap-2.5 mx-auto">
+          <span class="text-2xl animate-heartbeat inline-block">🤗</span>
+          <span>Tap for a Hug from Shivam</span>
+        </button>
+
+        <!-- Hugs Sent Counter -->
+        <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/70 border border-amber-200/25 text-xs text-rose-200">
+          <span>Hugs Sent to Byauli:</span>
+          <span id="hug-counter" class="font-semibold text-amber-200 text-sm">0</span>
+          <span>💖</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. GRAND FINALE — ROMANTIC FIREWORKS ================= -->
+    <section class="text-center pt-4 pb-8 reveal" aria-label="Grand Finale Fireworks">
+      <div class="w-20 h-px bg-gradient-to-r from-transparent via-amber-200/70 to-transparent mx-auto mb-7"></div>
+
+      <p class="font-serif-poetic italic text-xl sm:text-2xl text-rose-100 mb-2">
+        Khushi, you are my favorite chapter.
+      </p>
+      <p class="text-xs sm:text-sm text-rose-200/75 mb-7">
+        And I want to write every single page of my life with you.
+      </p>
+
+      <button id="magic-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-300 via-rose-400 to-amber-300 text-rose-950 font-semibold text-sm sm:text-base shadow-[0_0_30px_rgba(246,211,139,0.5)] active:scale-95 transition-all">
+        Tap for a Little Magic, Byauli ✨
+      </button>
+
+      <!-- Glowing Finale Message (Revealed on Fireworks) -->
+      <div id="finale-message" class="mt-8 opacity-0 translate-y-4 transition-all duration-1000 pointer-events-none">
+        <p class="font-script text-4xl sm:text-5xl text-amber-200 glow-title leading-snug">
+          I Love You Endless Amounts, Khushi ❤️
+        </p>
+        <p class="font-serif-poetic italic text-base text-rose-200 mt-2">
+          — Forever Yours, Shivam
+        </p>
+      </div>
+
+      <button id="replay-btn" class="mt-10 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-amber-200/25 text-rose-200/85 text-xs tracking-wide active:scale-95 transition-all">
+        ↺ Replay Envelope Intro
+      </button>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       CUSTOMIZE — Shivam, you can easily edit any text or messages right here!
+       ========================================================================= */
+    const CUSTOMIZE = {
+      typewriterLines: [
+        "My Dearest Byauli ❤️",
+        "My Favorite Notification",
+        "My Safe Place & Happiest Smile",
+        "Forever Yours, Shivam"
+      ],
+
+      loveLetterParagraphs: [
+        "Sometimes I sit quietly and wonder how I got so lucky to have you in my life. Before you, days were just ordinary days—but with you, even the smallest, simplest moments turn into magic. One glimpse of your smile has the power to melt away every worry I carry.",
+        "Calling you 'Byauli' isn't just a cute nickname for me; it is the warmest feeling in my heart. Every time I say it, it reminds me that you are my home, my peace, and the person I want to share every single tomorrow with.",
+        "Thank you for every laugh we've shared, every late-night talk that made us lose track of time, and every little memory that I keep locked safely in my heart. You have no idea how deeply I cherish the kindness, warmth, and light you bring into my world.",
+        "No matter where life takes us, I want you to always remember one thing: you are loved beyond measure, appreciated more than words can ever express, and treasured every single day. My heart is yours, Khushi—today, tomorrow, and always."
+      ],
+
+      reasons: [
+        {
+          emoji: "😊",
+          title: "Your Smile",
+          message: "One look at your smile can turn my heaviest day into the brightest one, Khushi."
+        },
+        {
+          emoji: "👑",
+          title: "Calling You Byauli",
+          message: "That one word makes my heart feel so full, warm, and completely at home."
+        },
+        {
+          emoji: "🤍",
+          title: "Your Kind Heart",
+          message: "The way you care so purely and deeply is the most beautiful thing about you."
+        },
+        {
+          emoji: "✨",
+          title: "Every Little Laugh",
+          message: "Hearing you laugh is honestly my favorite melody in the entire universe."
+        },
+        {
+          emoji: "🌙",
+          title: "Being My Peace",
+          message: "In a noisy world, just talking to you makes everything feel calm and right."
+        },
+        {
+          emoji: "🌹",
+          title: "Just Being You",
+          message: "I love every little quirk, mood, and detail that makes you my one and only Khushi."
+        }
+      ],
+
+      promises: [
+        {
+          icon: "☀️",
+          title: "To Always Make You Smile on Hard Days",
+          text: "Whenever the world feels heavy, I promise to be your safe place, hold your hand, and bring your smile back."
+        },
+        {
+          icon: "🤍",
+          title: "To Listen With All My Heart",
+          text: "Whether it's a big dream or a tiny story about your day, I will always listen to you with all my love and patience."
+        },
+        {
+          icon: "🌟",
+          title: "To Cheer for Every Dream You Have",
+          text: "I will always be your biggest supporter, proud of everything you are and everything you're becoming."
+        },
+        {
+          icon: "💍",
+          title: "To Treasure You Every Single Day",
+          text: "I promise to never stop choosing you, never stop loving you, and always remind you how precious you are to me, Byauli."
+        }
+      ],
+
+      loveNotes: [
+        "Byauli, you are my favorite thought every morning and my sweetest dream every night 🌙❤️",
+        "Whenever you miss me, close your eyes—my heart is right there hugging yours 🤗",
+        "Khushi, your name literally means happiness, and that's exactly what you are to me ✨",
+        "You're my favorite notification on my phone, always 📱💖",
+        "I fall in love with you a little bit more every single day, Byauli 🌹",
+        "No matter how busy the day gets, a piece of my heart is always thinking of you 🤍",
+        "Sending you the biggest, tightest, warmest virtual hug from Shivam right now 🤗❤️",
+        "You are so much prettier, stronger, and more wonderful than you even realize ✨",
+        "Every moment with you is a memory I never want to forget 💫",
+        "Just a little reminder: Shivam loves you endless amounts, Khushi! ❤️",
+        "My favorite place in the entire world is right next to you, Byauli 🕊️",
+        "Thank you for being mine. I'm the luckiest guy alive 💖"
+      ]
+    };
+
+    /* =========================================================================
+       POPULATE DYNAMIC CONTENT
+       ========================================================================= */
+    function populateContent() {
+      // 1. Love Letter
+      const letterBody = document.getElementById('love-letter-body');
+      letterBody.innerHTML = '';
+      CUSTOMIZE.loveLetterParagraphs.forEach(text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        letterBody.appendChild(p);
+      });
+
+      // 2. 3D Flip Cards
+      const reasonsGrid = document.getElementById('reasons-grid');
+      reasonsGrid.innerHTML = '';
+      CUSTOMIZE.reasons.forEach(reason => {
+        const card = document.createElement('div');
+        card.className = 'flip-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-3xl mb-2">${reason.emoji}</span>
+              <h3 class="font-serif-poetic font-semibold text-amber-100 text-base">${reason.title}</h3>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-rose-300/75 mt-2">Tap to reveal</span>
+            </div>
+            <div class="flip-card-back">
+              <span class="text-base mb-1.5">❤️</span>
+              <p class="text-xs sm:text-sm leading-relaxed text-rose-50 font-light">${reason.message}</p>
+            </div>
+          </div>
+        `;
+        const flipAction = (e) => {
+          e.stopPropagation();
+          card.classList.toggle('flipped');
+          if (card.classList.contains('flipped')) {
+            const rect = card.getBoundingClientRect();
+            spawnTapBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+          }
+        };
+        card.addEventListener('click', flipAction);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipAction(e);
+          }
+        });
+        reasonsGrid.appendChild(card);
+      });
+
+      // 3. Promises List
+      const promisesList = document.getElementById('promises-list');
+      promisesList.innerHTML = '';
+      CUSTOMIZE.promises.forEach((promise, idx) => {
+        const item = document.createElement('div');
+        item.className = 'glass-card rounded-2xl p-5 flex items-start gap-4 reveal';
+        item.style.transitionDelay = `${idx * 110}ms`;
+        item.innerHTML = `
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-rose-900/60 border border-amber-200/35 flex items-center justify-center text-2xl shadow-inner">
+            ${promise.icon}
+          </div>
+          <div>
+            <h3 class="font-serif-poetic text-base sm:text-lg text-amber-200 font-semibold">${promise.title}</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 leading-relaxed mt-1 font-light">${promise.text}</p>
+          </div>
+        `;
+        promisesList.appendChild(item);
+      });
+    }
+
+    /* =========================================================================
+       WEB AUDIO API — GENTLE ROMANTIC MUSIC-BOX MELODY (ZERO EXTERNAL FILES)
+       ========================================================================= */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+    let noteStep = 0;
+
+    // Soft, slow romantic music-box arpeggio (C - G - Am - F progression in Hz)
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, // C major
+      493.88, 587.33, 783.99, 987.77, 783.99, 587.33,  // G major
+      440.00, 523.25, 659.25, 880.00, 659.25, 523.25,  // A minor
+      349.23, 440.00, 523.25, 698.46, 523.25, 440.00   // F major
+    ];
+
+    function playMusicBoxNote(freq) {
+      if (!audioCtx || audioCtx.state === 'suspended') return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = audioCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.012, now);
+      harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+      osc.connect(gain);
+      harmonic.connect(harmonicGain);
+      harmonicGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + 2.3);
+      harmonic.stop(now + 1.3);
+    }
+
+    function startMusic() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (isMusicPlaying) return;
+        isMusicPlaying = true;
+        updateMusicUI();
+
+        playMusicBoxNote(melodyNotes[noteStep % melodyNotes.length]);
+        noteStep++;
+        musicInterval = setInterval(() => {
+          playMusicBoxNote(melodyNotes[noteStep % melodyNotes.length]);
+          noteStep++;
+        }, 680);
+      } catch (err) {
+        // Gracefully ignore if audio is restricted
+      }
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      clearInterval(musicInterval);
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      icon.textContent = isMusicPlaying ? '🎵' : '🔇';
+      label.textContent = isMusicPlaying ? 'Music On' : 'Music Off';
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isMusicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    /* =========================================================================
+       60FPS CANVAS: STARS, FIREFLIES, ROSE PETALS, TAP BURSTS & FIREWORKS
+       ========================================================================= */
+    const canvas = document.getElementById('magic-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+
+    function resizeCanvas() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W;
+      canvas.height = H;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const stars = [];
+    const fireflies = [];
+    const petals = [];
+    const bursts = [];
+
+    // Initialize Twinkling Stars
+    for (let i = 0; i < 48; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.6 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.03
+      });
+    }
+
+    // Initialize Soft Bokeh Fireflies
+    for (let i = 0; i < 16; i++) {
+      fireflies.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 2 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -0.15 - Math.random() * 0.3,
+        alpha: 0.2 + Math.random() * 0.45,
+        color: Math.random() > 0.4 ? '#f6d38b' : '#f9a8d4'
+      });
+    }
+
+    // Initialize Drifting Glowing Rose Petals
+    for (let i = 0; i < 18; i++) {
+      petals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: 5 + Math.random() * 6,
+        speedY: 0.45 + Math.random() * 0.65,
+        swayAmp: 0.5 + Math.random() * 0.8,
+        swayPhase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.025,
+        opacity: 0.25 + Math.random() * 0.35,
+        color: Math.random() > 0.5 ? '#fb7185' : '#f43f5e'
+      });
+    }
+
+    function drawHeart(x, y, size, color, alpha, rot = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const h = size * 0.3;
+      ctx.moveTo(0, h);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, h);
+      ctx.bezierCurveTo(-size / 2, (size + h) / 2, 0, (size + h) / 1.35, 0, size);
+      ctx.bezierCurveTo(0, (size + h) / 1.35, size / 2, (size + h) / 2, size / 2, h);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, h);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Tap-anywhere heart & golden stardust burst
+    function spawnTapBurst(x, y, count = 14) {
+      const palette = ['#f6d38b', '#fb7185', '#f43f5e', '#fbcfe8', '#fde68a'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = 1.6 + Math.random() * 3.8;
+        bursts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          gravity: 0.055,
+          size: 5 + Math.random() * 8,
+          alpha: 1,
+          decay: 0.016 + Math.random() * 0.014,
+          rot: (Math.random() - 0.5) * 0.8,
+          isHeart: Math.random() > 0.42,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    // Grand Finale Heart-Shaped & Golden-Rose Fireworks
+    function launchHeartFirework(cx, cy) {
+      const palette = ['#f6d38b', '#fb7185', '#f43f5e', '#fde68a', '#f9a8d4'];
+      const points = 34;
+      for (let i = 0; i < points; i++) {
+        const t = (Math.PI * 2 * i) / points;
+        // Parametric heart curve
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const scale = 0.22 + Math.random() * 0.05;
+        bursts.push({
+          x: cx,
+          y: cy,
+          vx: hx * scale,
+          vy: hy * scale,
+          gravity: 0.035,
+          size: 5 + Math.random() * 5,
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.008,
+          rot: 0,
+          isHeart: i % 3 === 0,
+          color: palette[i % palette.length]
+        });
+      }
+    }
+
+    let tick = 0;
+    function animateCanvas() {
+      ctx.clearRect(0, 0, W, H);
+      tick += 0.02;
+
+      // 1. Twinkling Stars
+      for (let s of stars) {
+        s.phase += s.speed;
+        const a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(254, 243, 199, ${a})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Bokeh Fireflies
+      for (let f of fireflies) {
+        f.x += f.vx + Math.sin(tick + f.y * 0.01) * 0.2;
+        f.y += f.vy;
+        if (f.y < -15) { f.y = H + 15; f.x = Math.random() * W; }
+        if (f.x < -15) f.x = W + 15;
+        if (f.x > W + 15) f.x = -15;
+        ctx.save();
+        ctx.globalAlpha = f.alpha;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = f.color;
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 3. Drifting Rose Petals
+      for (let p of petals) {
+        p.y += p.speedY;
+        p.x += Math.sin(tick + p.swayPhase) * p.swayAmp;
+        p.rot += p.rotSpeed;
+        if (p.y > H + 20) {
+          p.y = -20;
+          p.x = Math.random() * W;
+        }
+        drawPetal(p);
+      }
+
+      // 4. Tap Bursts & Fireworks
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.985;
+        b.vy += b.gravity;
+        b.alpha -= b.decay;
+        if (b.alpha <= 0) {
+          bursts.splice(i, 1);
+        } else if (b.isHeart) {
+          drawHeart(b.x, b.y, b.size, b.color, b.alpha, b.rot);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = b.alpha;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = b.color;
+          ctx.fillStyle = b.color;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.size * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    // Tap anywhere on screen for stardust & hearts
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('.flip-card') || e.target.closest('#envelope-trigger')) return;
+      spawnTapBurst(e.clientX, e.clientY, 10);
+    });
+
+    /* =========================================================================
+       TYPEWRITER EFFECT IN HERO
+       ========================================================================= */
+    const typewriterEl = document.getElementById('typewriter-text');
+    let lineIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function runTypewriter() {
+      const currentLine = CUSTOMIZE.typewriterLines[lineIdx];
+      if (!isDeleting) {
+        typewriterEl.textContent = currentLine.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === currentLine.length) {
+          isDeleting = true;
+          setTimeout(runTypewriter, 2000);
+          return;
+        }
+        setTimeout(runTypewriter, 75);
+      } else {
+        typewriterEl.textContent = currentLine.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          lineIdx = (lineIdx + 1) % CUSTOMIZE.typewriterLines.length;
+          setTimeout(runTypewriter, 350);
+          return;
+        }
+        setTimeout(runTypewriter, 40);
+      }
+    }
+
+    /* =========================================================================
+       ENVELOPE OPENING & REPLAY
+       ========================================================================= */
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const envelopeTrigger = document.getElementById('envelope-trigger');
+    const openBtn = document.getElementById('open-btn');
+    const mainContent = document.getElementById('main-content');
+    let isOpening = false;
+
+    function openEnvelope() {
+      if (isOpening) return;
+      isOpening = true;
+
+      startMusic();
+      envelopeTrigger.classList.add('open');
+      spawnTapBurst(W / 2, H / 2, 36);
+      if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+
+      setTimeout(() => {
+        envelopeScreen.classList.add('hidden-screen');
+        mainContent.classList.remove('opacity-0');
+        initScrollReveal();
+      }, 950);
+    }
+
+    envelopeTrigger.addEventListener('click', openEnvelope);
+    openBtn.addEventListener('click', openEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      isOpening = false;
+      envelopeTrigger.classList.remove('open');
+      envelopeScreen.classList.remove('hidden-screen');
+    });
+
+    /* =========================================================================
+       INTERACTIVE VIRTUAL HUG & SCREEN RIPPLE
+       ========================================================================= */
+    const hugBtn = document.getElementById('hug-btn');
+    const loveNoteEl = document.getElementById('love-note-text');
+    const hugCounterEl = document.getElementById('hug-counter');
+    let hugCount = 0;
+    let noteIndex = 0;
+
+    hugBtn.addEventListener('click', () => {
+      hugCount++;
+      hugCounterEl.textContent = hugCount;
+
+      if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
+
+      // Update love note with pop animation
+      const note = CUSTOMIZE.loveNotes[noteIndex % CUSTOMIZE.loveNotes.length];
+      noteIndex++;
+      loveNoteEl.classList.remove('note-pop');
+      void loveNoteEl.offsetWidth;
+      loveNoteEl.textContent = note;
+      loveNoteEl.classList.add('note-pop');
+
+      // Screen-wide rose-gold ripple wave
+      const rect = hugBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      const ripple = document.createElement('div');
+      ripple.className = 'hug-ripple';
+      const maxDim = Math.max(W, H) * 2.1;
+      ripple.style.width = `${maxDim}px`;
+      ripple.style.height = `${maxDim}px`;
+      ripple.style.left = `${cx}px`;
+      ripple.style.top = `${cy}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 1150);
+
+      // Shower of hearts
+      spawnTapBurst(cx, cy, 28);
+    });
+
+    /* =========================================================================
+       GRAND FINALE — ROMANTIC FIREWORKS CELEBRATION
+       ========================================================================= */
+    const magicBtn = document.getElementById('magic-btn');
+    const finaleMsg = document.getElementById('finale-message');
+
+    magicBtn.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate([30, 40, 50, 40, 70]);
+
+      // Reveal glowing finale message
+      finaleMsg.classList.remove('opacity-0', 'translate-y-4');
+      finaleMsg.classList.add('opacity-100', 'translate-y-0');
+
+      // Launch a choreographed sequence of heart-shaped fireworks
+      const spots = [
+        [W * 0.5, H * 0.35],
+        [W * 0.25, H * 0.28],
+        [W * 0.75, H * 0.3],
+        [W * 0.35, H * 0.48],
+        [W * 0.65, H * 0.45],
+        [W * 0.5, H * 0.25]
+      ];
+      spots.forEach((pos, idx) => {
+        setTimeout(() => {
+          launchHeartFirework(pos[0], pos[1]);
+        }, idx * 320);
+      });
+    });
+
+    /* =========================================================================
+       SCROLL REVEAL (INTERSECTION OBSERVER)
+       ========================================================================= */
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* =========================================================================
+       INITIALIZE ON WINDOW LOAD
+       ========================================================================= */
+    window.onload = function () {
+      populateContent();
+      animateCanvas();
+      runTypewriter();
+    };
+  </script>
+</body>
+</html>
+```
